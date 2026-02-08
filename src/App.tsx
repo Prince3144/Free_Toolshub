@@ -5,6 +5,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import TextCaseConverter from "./pages/tools/TextCaseConverter";
+import WordCounter from "./pages/tools/WordCounter";
+import ColorPicker from "./pages/tools/ColorPicker";
+import ImageResizer from "./pages/tools/ImageResizer";
+import ImageCompressor from "./pages/tools/ImageCompressor";
+import { PdfToWord, PdfToJpg, RemoveBackground, VideoToMp3, UrlShortener } from "./pages/tools/ComingSoonTools";
 
 const queryClient = new QueryClient();
 
@@ -16,7 +22,16 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/tools/text-case-converter" element={<TextCaseConverter />} />
+          <Route path="/tools/word-counter" element={<WordCounter />} />
+          <Route path="/tools/color-picker" element={<ColorPicker />} />
+          <Route path="/tools/image-resizer" element={<ImageResizer />} />
+          <Route path="/tools/image-compressor" element={<ImageCompressor />} />
+          <Route path="/tools/pdf-to-word" element={<PdfToWord />} />
+          <Route path="/tools/pdf-to-jpg" element={<PdfToJpg />} />
+          <Route path="/tools/remove-background" element={<RemoveBackground />} />
+          <Route path="/tools/video-to-mp3" element={<VideoToMp3 />} />
+          <Route path="/tools/url-shortener" element={<UrlShortener />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
