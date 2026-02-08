@@ -1,0 +1,26 @@
+import {
+  FileText, Image, ImageMinus, Scissors, Video, Type,
+  AlignLeft, Link2, Palette, FileImage
+} from "lucide-react";
+import { LucideIcon } from "lucide-react";
+
+export interface Tool {
+  id: string;
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  href: string;
+}
+
+export const tools: Tool[] = [
+  { id: "pdf-to-word", title: "PDF to Word", description: "Convert PDF documents to editable Word files instantly.", icon: FileText, href: "/tools/pdf-to-word" },
+  { id: "pdf-to-jpg", title: "PDF to JPG", description: "Extract images from PDFs or convert pages to JPG format.", icon: FileImage, href: "/tools/pdf-to-jpg" },
+  { id: "image-resizer", title: "Image Resizer", description: "Resize images to any dimensions. Fast and free.", icon: Image, href: "/tools/image-resizer" },
+  { id: "image-compressor", title: "Image Compressor", description: "Compress images to reduce file size without losing quality.", icon: ImageMinus, href: "/tools/image-compressor" },
+  { id: "remove-background", title: "Remove Background", description: "Remove image backgrounds automatically with one click.", icon: Scissors, href: "/tools/remove-background" },
+  { id: "video-to-mp3", title: "Video to MP3", description: "Extract audio from video files and save as MP3.", icon: Video, href: "/tools/video-to-mp3" },
+  { id: "text-case-converter", title: "Text Case Converter", description: "Convert text to uppercase, lowercase, title case and more.", icon: Type, href: "/tools/text-case-converter" },
+  { id: "word-counter", title: "Word & Character Counter", description: "Count words, characters, sentences and paragraphs instantly.", icon: AlignLeft, href: "/tools/word-counter" },
+  { id: "url-shortener", title: "URL Shortener", description: "Shorten long URLs into clean, shareable links.", icon: Link2, href: "/tools/url-shortener" },
+  { id: "color-picker", title: "Color Picker", description: "Pick colors and convert between HEX, RGB, and HSL formats.", icon: Palette, href: "/tools/color-picker" },
+];
