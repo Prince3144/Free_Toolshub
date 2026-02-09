@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Wrench } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 interface LayoutProps {
   children: ReactNode;
@@ -9,14 +10,22 @@ interface LayoutProps {
 }
 
 const Layout = ({ children, title, description }: LayoutProps) => {
+  const pageTitle = title ? `${title} | ToolsHub — Free Online Tools` : "ToolsHub — Free Online Tools";
+  const pageDesc = description || "Free web tools for PDF conversion, image editing, text tools, and more. No signup required.";
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      {title && (
-        <head>
-          <title>{title} | Free Online Tools Hub</title>
-          <meta name="description" content={description || title} />
-        </head>
-      )}
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDesc} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDesc} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDesc} />
+        <link rel="canonical" href={window.location.href} />
+      </Helmet>
 
       {/* Header */}
       <header className="sticky top-0 z-50 border-b border-border bg-card/80 backdrop-blur-md">

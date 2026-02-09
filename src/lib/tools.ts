@@ -1,6 +1,7 @@
 import {
   FileText, Image, ImageMinus, Scissors, Video, Type,
-  AlignLeft, Link2, Palette, FileImage
+  AlignLeft, Link2, Palette, FileImage, Braces, Binary,
+  QrCode, BookOpen
 } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
@@ -23,4 +24,8 @@ export const tools: Tool[] = [
   { id: "word-counter", title: "Word & Character Counter", description: "Count words, characters, sentences and paragraphs instantly.", icon: AlignLeft, href: "/tools/word-counter" },
   { id: "url-shortener", title: "URL Shortener", description: "Shorten long URLs into clean, shareable links.", icon: Link2, href: "/tools/url-shortener" },
   { id: "color-picker", title: "Color Picker", description: "Pick colors and convert between HEX, RGB, and HSL formats.", icon: Palette, href: "/tools/color-picker" },
+  { id: "json-formatter", title: "JSON Formatter", description: "Format, validate, and minify JSON data instantly.", icon: Braces, href: "/tools/json-formatter" },
+  { id: "base64-tool", title: "Base64 Encoder/Decoder", description: "Encode text to Base64 or decode Base64 strings.", icon: Binary, href: "/tools/base64" },
+  { id: "qr-code-generator", title: "QR Code Generator", description: "Generate QR codes from any text or URL. Download as PNG.", icon: QrCode, href: "/tools/qr-code-generator" },
+  { id: "markdown-preview", title: "Markdown Preview", description: "Write and preview Markdown with live rendering.", icon: BookOpen, href: "/tools/markdown-preview" },
 ];
