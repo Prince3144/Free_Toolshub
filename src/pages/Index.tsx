@@ -1,16 +1,25 @@
+import { useState, useMemo } from "react";
 import Layout from "@/components/Layout";
 import ToolCard from "@/components/ToolCard";
 import { tools } from "@/lib/tools";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Search } from "lucide-react";
 import { motion } from "framer-motion";
 import { ScrollReveal, Parallax, StaggerContainer, StaggerItem, ScrollScale } from "@/components/ScrollAnimations";
+import { Input } from "@/components/ui/input";
 
 const Index = () => {
+  const [search, setSearch] = useState("");
+
+  const filtered = useMemo(() => {
+    if (!search.trim()) return tools;
+    const q = search.toLowerCase();
+    return tools.filter(t => t.title.toLowerCase().includes(q) || t.description.toLowerCase().includes(q));
+  }, [search]);
+
   return (
     <Layout title="Free Online Tools" description="Free web tools for PDF conversion, image editing, text tools, and more. No signup required.">
       {/* Hero with parallax background shapes */}
       <section className="relative overflow-hidden">
-        {/* Floating glassmorphism shapes */}
         <Parallax speed={0.4} className="absolute -top-20 -left-20 z-0">
           <div className="h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
         </Parallax>
@@ -44,30 +53,52 @@ const Index = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-lg text-muted-foreground max-w-2xl mx-auto"
+            className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8"
           >
             Fast, free, and private. Convert files, edit images, transform text, and more — right in your browser.
           </motion.p>
+
+          {/* Search */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="max-w-md mx-auto relative"
+          >
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Search tools…"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-10 bg-card/70 backdrop-blur-md border-primary/20"
+            />
+          </motion.div>
         </div>
       </section>
 
-      {/* Tools Grid with stagger */}
+      {/* Tools Grid */}
       <section id="tools" className="container pb-16">
         <ScrollReveal>
-          <h2 className="font-display text-2xl font-bold text-foreground mb-8 text-center">Popular Tools</h2>
+          <h2 className="font-display text-2xl font-bold text-foreground mb-8 text-center">
+            {search ? `Results for "${search}"` : "Popular Tools"}
+          </h2>
         </ScrollReveal>
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {tools.map((tool) => (
-            <StaggerItem key={tool.id}>
-              <ToolCard
-                title={tool.title}
-                description={tool.description}
-                icon={tool.icon}
-                href={tool.href}
-              />
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+        {filtered.length === 0 ? (
+          <p className="text-center text-muted-foreground py-12">No tools found matching "{search}"</p>
+        ) : (
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.map((tool) => (
+              <StaggerItem key={tool.id}>
+                <ToolCard
+                  title={tool.title}
+                  description={tool.description}
+                  icon={tool.icon}
+                  href={tool.href}
+                />
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        )}
       </section>
 
       {/* Glassmorphism stats section */}
@@ -80,7 +111,7 @@ const Index = () => {
             <div className="rounded-2xl border border-primary/10 bg-card/40 backdrop-blur-xl p-8 md:p-12 shadow-lg">
               <div className="grid sm:grid-cols-3 gap-8 text-center">
                 {[
-                  { value: "10+", label: "Free Tools", emoji: "🛠️" },
+                  { value: "14+", label: "Free Tools", emoji: "🛠️" },
                   { value: "100%", label: "Browser-Based", emoji: "🌐" },
                   { value: "0", label: "Data Uploaded", emoji: "🔒" },
                 ].map((stat, i) => (
@@ -98,14 +129,12 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Why section with parallax */}
+      {/* Why section */}
       <section className="container pb-16">
         <ScrollReveal>
           <div className="relative rounded-2xl bg-hero-gradient p-8 md:p-12 text-primary-foreground text-center overflow-hidden">
-            {/* Glass overlay shapes */}
             <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-primary-foreground/10 blur-2xl" />
             <div className="absolute bottom-0 left-10 h-24 w-40 rounded-full bg-primary-foreground/5 blur-xl" />
-            
             <div className="relative z-10">
               <h2 className="font-display text-2xl md:text-3xl font-bold mb-4">Why ToolsHub?</h2>
               <div className="grid sm:grid-cols-3 gap-6 mt-8 text-sm">
