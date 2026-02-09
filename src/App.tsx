@@ -10,7 +10,11 @@ import WordCounter from "./pages/tools/WordCounter";
 import ColorPicker from "./pages/tools/ColorPicker";
 import ImageResizer from "./pages/tools/ImageResizer";
 import ImageCompressor from "./pages/tools/ImageCompressor";
-import { PdfToWord, PdfToJpg, RemoveBackground, VideoToMp3, UrlShortener } from "./pages/tools/ComingSoonTools";
+import PdfToWord from "./pages/tools/PdfToWord";
+import PdfToJpg from "./pages/tools/PdfToJpg";
+import RemoveBackground from "./pages/tools/RemoveBackground";
+import VideoToMp3 from "./pages/tools/VideoToMp3";
+import UrlShortener from "./pages/tools/UrlShortener";
 
 const queryClient = new QueryClient();
 
