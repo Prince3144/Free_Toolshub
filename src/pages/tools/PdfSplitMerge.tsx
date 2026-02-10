@@ -48,7 +48,7 @@ const PdfSplitMerge = () => {
     }
     const bytes = await merged.save();
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+    a.href = URL.createObjectURL(new Blob([bytes.buffer as ArrayBuffer], { type: "application/pdf" }));
     a.download = "merged.pdf";
     a.click();
     setStatus("PDFs merged successfully!");
