@@ -53,10 +53,39 @@ const Layout = ({ children, title, description }: LayoutProps) => {
 
       {/* Footer */}
       <footer className="border-t border-border bg-card mt-12">
-        <div className="container py-8 text-center text-sm text-muted-foreground">
-          <p className="font-display font-semibold text-foreground mb-2">Free Online Tools Hub</p>
-          <p>Free web tools for everyone. No signup required.</p>
-          <p className="mt-4 text-xs">© {new Date().getFullYear()} ToolsHub. All rights reserved.</p>
+        <div className="container py-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-6 text-sm">
+            <div>
+              <p className="font-display font-semibold text-foreground mb-2">ToolsHub</p>
+              <p className="text-muted-foreground text-xs">Free web tools for everyone. No signup required.</p>
+            </div>
+            <div>
+              <p className="font-semibold text-foreground mb-2">Company</p>
+              <nav className="flex flex-col gap-1 text-muted-foreground">
+                <Link to="/about" className="hover:text-primary transition-colors">About</Link>
+                <Link to="/contact" className="hover:text-primary transition-colors">Contact</Link>
+                <Link to="/faq" className="hover:text-primary transition-colors">FAQ</Link>
+              </nav>
+            </div>
+            <div>
+              <p className="font-semibold text-foreground mb-2">Legal</p>
+              <nav className="flex flex-col gap-1 text-muted-foreground">
+                <Link to="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+                <Link to="/terms" className="hover:text-primary transition-colors">Terms & Conditions</Link>
+              </nav>
+            </div>
+            <div>
+              <p className="font-semibold text-foreground mb-2">Tools</p>
+              <nav className="flex flex-col gap-1 text-muted-foreground">
+                <Link to="/tools/pdf-to-word" className="hover:text-primary transition-colors">PDF to Word</Link>
+                <Link to="/tools/image-resizer" className="hover:text-primary transition-colors">Image Resizer</Link>
+                <Link to="/tools/json-formatter" className="hover:text-primary transition-colors">JSON Formatter</Link>
+              </nav>
+            </div>
+          </div>
+          <div className="border-t border-border pt-4 text-center text-xs text-muted-foreground">
+            © {new Date().getFullYear()} ToolsHub. All rights reserved.
+          </div>
         </div>
       </footer>
     </div>
