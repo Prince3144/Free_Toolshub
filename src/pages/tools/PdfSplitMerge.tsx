@@ -29,7 +29,7 @@ const PdfSplitMerge = () => {
       newPdf.addPage(copied);
       const bytes = await newPdf.save();
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+      a.href = URL.createObjectURL(new Blob([bytes.buffer as ArrayBuffer], { type: "application/pdf" }));
       a.download = `page-${pageIdx + 1}.pdf`;
       a.click();
     }
