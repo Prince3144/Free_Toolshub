@@ -39,6 +39,42 @@ import QrScanner from "./pages/tools/QrScanner";
 import EncoderDecoder from "./pages/tools/EncoderDecoder";
 import MarkdownToHtml from "./pages/tools/MarkdownToHtml";
 import PasswordGenerator from "./pages/tools/PasswordGenerator";
+import CsvToJson from "./pages/tools/CsvToJson";
+import JsonToCsv from "./pages/tools/JsonToCsv";
+import FileSizeAnalyzer from "./pages/tools/FileSizeAnalyzer";
+import ZipCreator from "./pages/tools/ZipCreator";
+import TextDiff from "./pages/tools/TextDiff";
+import SlugGenerator from "./pages/tools/SlugGenerator";
+import PlaceholderGenerator from "./pages/tools/PlaceholderGenerator";
+import TextSummarizer from "./pages/tools/TextSummarizer";
+import WordFrequency from "./pages/tools/WordFrequency";
+import ReadingTime from "./pages/tools/ReadingTime";
+import CharFrequency from "./pages/tools/CharFrequency";
+import TextStats from "./pages/tools/TextStats";
+import DateDifference from "./pages/tools/DateDifference";
+import CountdownTimer from "./pages/tools/CountdownTimer";
+import AgeCalculator from "./pages/tools/AgeCalculator";
+import UnixTimestamp from "./pages/tools/UnixTimestamp";
+import LoanCalculator from "./pages/tools/LoanCalculator";
+import TipCalculator from "./pages/tools/TipCalculator";
+import PercentageCalculator from "./pages/tools/PercentageCalculator";
+import CurrencyFormatter from "./pages/tools/CurrencyFormatter";
+import NumberBaseConverter from "./pages/tools/NumberBaseConverter";
+import RomanNumerals from "./pages/tools/RomanNumerals";
+import UnitConverter from "./pages/tools/UnitConverter";
+import PomodoroTimer from "./pages/tools/PomodoroTimer";
+import RandomNumber from "./pages/tools/RandomNumber";
+import DiceRoller from "./pages/tools/DiceRoller";
+import CoinFlip from "./pages/tools/CoinFlip";
+import RandomColor from "./pages/tools/RandomColor";
+import UrlParser from "./pages/tools/UrlParser";
+import MetaTagGenerator from "./pages/tools/MetaTagGenerator";
+import OpenGraphPreview from "./pages/tools/OpenGraphPreview";
+import UtmBuilder from "./pages/tools/UtmBuilder";
+import UserAgentParser from "./pages/tools/UserAgentParser";
+import ScreenInfo from "./pages/tools/ScreenInfo";
+import KeyboardTester from "./pages/tools/KeyboardTester";
+import BrowserFeatures from "./pages/tools/BrowserFeatures";
 
 const queryClient = new QueryClient();
 
@@ -84,6 +120,42 @@ const App = () => (
             <Route path="/tools/encoder-decoder" element={<EncoderDecoder />} />
             <Route path="/tools/markdown-to-html" element={<MarkdownToHtml />} />
             <Route path="/tools/password-generator" element={<PasswordGenerator />} />
+            <Route path="/tools/csv-to-json" element={<CsvToJson />} />
+            <Route path="/tools/json-to-csv" element={<JsonToCsv />} />
+            <Route path="/tools/file-size-analyzer" element={<FileSizeAnalyzer />} />
+            <Route path="/tools/zip-creator" element={<ZipCreator />} />
+            <Route path="/tools/text-diff" element={<TextDiff />} />
+            <Route path="/tools/slug-generator" element={<SlugGenerator />} />
+            <Route path="/tools/placeholder-generator" element={<PlaceholderGenerator />} />
+            <Route path="/tools/text-summarizer" element={<TextSummarizer />} />
+            <Route path="/tools/word-frequency" element={<WordFrequency />} />
+            <Route path="/tools/reading-time" element={<ReadingTime />} />
+            <Route path="/tools/char-frequency" element={<CharFrequency />} />
+            <Route path="/tools/text-stats" element={<TextStats />} />
+            <Route path="/tools/date-difference" element={<DateDifference />} />
+            <Route path="/tools/countdown-timer" element={<CountdownTimer />} />
+            <Route path="/tools/age-calculator" element={<AgeCalculator />} />
+            <Route path="/tools/unix-timestamp" element={<UnixTimestamp />} />
+            <Route path="/tools/loan-calculator" element={<LoanCalculator />} />
+            <Route path="/tools/tip-calculator" element={<TipCalculator />} />
+            <Route path="/tools/percentage-calculator" element={<PercentageCalculator />} />
+            <Route path="/tools/currency-formatter" element={<CurrencyFormatter />} />
+            <Route path="/tools/number-base-converter" element={<NumberBaseConverter />} />
+            <Route path="/tools/roman-numerals" element={<RomanNumerals />} />
+            <Route path="/tools/unit-converter" element={<UnitConverter />} />
+            <Route path="/tools/pomodoro-timer" element={<PomodoroTimer />} />
+            <Route path="/tools/random-number" element={<RandomNumber />} />
+            <Route path="/tools/dice-roller" element={<DiceRoller />} />
+            <Route path="/tools/coin-flip" element={<CoinFlip />} />
+            <Route path="/tools/random-color" element={<RandomColor />} />
+            <Route path="/tools/url-parser" element={<UrlParser />} />
+            <Route path="/tools/meta-tag-generator" element={<MetaTagGenerator />} />
+            <Route path="/tools/og-preview" element={<OpenGraphPreview />} />
+            <Route path="/tools/utm-builder" element={<UtmBuilder />} />
+            <Route path="/tools/user-agent-parser" element={<UserAgentParser />} />
+            <Route path="/tools/screen-info" element={<ScreenInfo />} />
+            <Route path="/tools/keyboard-tester" element={<KeyboardTester />} />
+            <Route path="/tools/browser-features" element={<BrowserFeatures />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
