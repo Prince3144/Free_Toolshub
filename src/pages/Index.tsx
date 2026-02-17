@@ -111,7 +111,7 @@ const Index = () => {
             <div className="rounded-2xl border border-primary/10 bg-card/40 backdrop-blur-xl p-8 md:p-12 shadow-lg">
               <div className="grid sm:grid-cols-3 gap-8 text-center">
                 {[
-                  { value: "28+", label: "Free Tools", emoji: "🛠️" },
+                  { value: "64+", label: "Free Tools", emoji: "🛠️" },
                   { value: "100%", label: "Browser-Based", emoji: "🌐" },
                   { value: "0", label: "Data Uploaded", emoji: "🔒" },
                 ].map((stat, i) => (
